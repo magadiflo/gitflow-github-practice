@@ -1,3 +1,10 @@
 spring:
   application:
     name: gitflow-github-practice
+  # API Versioning (Spring Boot 4). Ver información en user-service
+  mvc:
+    api-version:
+      required: true
+      supported: 1,2
+      use:
+        path-segment: 1
