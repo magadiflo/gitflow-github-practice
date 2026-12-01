@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.concurrent.ConcurrentSkipListMap;
 import java.util.concurrent.atomic.AtomicLong;
 
@@ -27,6 +28,8 @@ public class ProductService {
     }
 
     public Product create(ProductRequest productRequest) {
+        this.validate(productRequest);
+
         Long id = this.sequence.incrementAndGet();
         Product product = new Product(
                 id,
@@ -35,6 +38,16 @@ public class ProductService {
         );
         this.products.put(id, product);
         return product;
+    }
+
+    private void validate(ProductRequest productRequest) {
+        if (Objects.isNull(productRequest.name()) || productRequest.name().isBlank()) {
+            throw new IllegalArgumentException("Product name is required");
+        }
+
+        if (Objects.isNull(productRequest.price()) || productRequest.price().signum() <= 0) {
+            throw new IllegalArgumentException("Product price must be greater than zero");
+        }
     }
 
     private void save(Long id, String name, String price) {
