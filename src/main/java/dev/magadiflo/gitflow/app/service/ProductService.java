@@ -23,8 +23,10 @@ public class ProductService {
         this.save(3L, "Keyboard", "150.00");
     }
 
-    public List<Product> findAll() {
-        return List.copyOf(this.products.values());
+    public List<Product> findAll(BigDecimal maxPrice) {
+        return this.products.values().stream()
+                .filter(product -> maxPrice == null || product.price().compareTo(maxPrice) < 0)
+                .toList();
     }
 
     public Product create(ProductRequest productRequest) {
