@@ -23,8 +23,10 @@ public class ProductService {
         this.save(3L, "Keyboard", "150.00");
     }
 
-    public List<Product> findAll() {
-        return List.copyOf(this.products.values());
+    public List<Product> findAll(String name) {
+        return this.products.values().stream()
+                .filter(product -> name == null || product.name().contains(name))
+                .toList();
     }
 
     public Product create(ProductRequest productRequest) {
