@@ -13,7 +13,7 @@ class ProductPriceFilterTest {
 
     @Test
     void shouldFilterProductsByMaxPrice() {
-        assertThat(this.productService.findAll(new BigDecimal("100.00")))
+        assertThat(this.productService.findAll(null, new BigDecimal("100.00")))
                 .extracting(Product::name)
                 .containsExactly("Mouse");
     }

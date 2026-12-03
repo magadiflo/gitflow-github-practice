@@ -15,7 +15,7 @@ class ProductServiceTest {
 
     @Test
     void shouldListInitialProducts() {
-        assertThat(this.productService.findAll(null)).hasSize(3);
+        assertThat(this.productService.findAll(null, null)).hasSize(3);
     }
 
     @Test
@@ -28,7 +28,7 @@ class ProductServiceTest {
                 .containsExactly(4L, "Monitor");
         assertThat(product.price())
                 .isEqualByComparingTo("900.00");
-        assertThat(this.productService.findAll(null))
+        assertThat(this.productService.findAll(null, null))
                 .contains(product);
     }
 

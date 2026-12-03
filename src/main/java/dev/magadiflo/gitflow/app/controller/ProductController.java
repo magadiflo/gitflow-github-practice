@@ -26,8 +26,9 @@ public class ProductController {
     private final ProductService productService;
 
     @GetMapping
-    public ResponseEntity<List<Product>> findAll(@RequestParam(required = false) BigDecimal maxPrice) {
-        return ResponseEntity.ok(this.productService.findAll(maxPrice));
+    public ResponseEntity<List<Product>> findAll(@RequestParam(required = false) String name,
+                                                 @RequestParam(required = false) BigDecimal maxPrice) {
+        return ResponseEntity.ok(this.productService.findAll(name, maxPrice));
     }
 
     @PostMapping
