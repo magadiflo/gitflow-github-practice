@@ -11,7 +11,7 @@ class ProductSearchByNameTest {
 
     @Test
     void shouldFilterProductsByName() {
-        assertThat(this.productService.findAll("top"))
+        assertThat(this.productService.findAll("top", null))
                 .extracting(Product::name)
                 .containsExactly("Laptop");
     }

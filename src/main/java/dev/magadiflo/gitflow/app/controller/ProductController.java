@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @RequiredArgsConstructor
@@ -25,8 +26,9 @@ public class ProductController {
     private final ProductService productService;
 
     @GetMapping
-    public ResponseEntity<List<Product>> findAll(@RequestParam(required = false) String name) {
-        return ResponseEntity.ok(this.productService.findAll(name));
+    public ResponseEntity<List<Product>> findAll(@RequestParam(required = false) String name,
+                                                 @RequestParam(required = false) BigDecimal maxPrice) {
+        return ResponseEntity.ok(this.productService.findAll(name, maxPrice));
     }
 
     @PostMapping
