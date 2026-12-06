@@ -25,7 +25,7 @@ public class ProductService {
 
     public List<Product> findAll(String name, BigDecimal maxPrice) {
         return this.products.values().stream()
-                .filter(product -> name == null || product.name().contains(name))
+                .filter(product -> name == null || this.normalize(product.name()).contains(this.normalize(name)))
                 .filter(product -> maxPrice == null || product.price().compareTo(maxPrice) < 0)
                 .toList();
     }
@@ -51,6 +51,11 @@ public class ProductService {
         if (Objects.isNull(productRequest.price()) || productRequest.price().signum() <= 0) {
             throw new IllegalArgumentException("Product price must be greater than zero");
         }
+    }
+
+    // Normaliza el texto para comparar sin distinguir mayúsculas y minúsculas
+    private String normalize(String value) {
+        return value.toLowerCase();
     }
 
     private void save(Long id, String name, String price) {
