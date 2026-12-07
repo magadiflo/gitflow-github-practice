@@ -15,4 +15,11 @@ class ProductSearchByNameTest {
                 .extracting(Product::name)
                 .containsExactly("Laptop");
     }
+
+    @Test
+    void shouldIgnoreCaseWhenFilteringByName() {
+        assertThat(this.productService.findAll("LAPTOP", null))
+                .extracting(Product::name)
+                .containsExactly("Laptop");
+    }
 }
