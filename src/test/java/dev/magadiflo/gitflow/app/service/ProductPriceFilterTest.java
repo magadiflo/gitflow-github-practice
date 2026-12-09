@@ -17,4 +17,11 @@ class ProductPriceFilterTest {
                 .extracting(Product::name)
                 .containsExactly("Mouse");
     }
+
+    @Test
+    void shouldIncludeProductsWithPriceEqualToMaxPrice() {
+        assertThat(this.productService.findAll(null, new BigDecimal("80.00")))
+                .extracting(Product::name)
+                .containsExactly("Mouse");
+    }
 }
