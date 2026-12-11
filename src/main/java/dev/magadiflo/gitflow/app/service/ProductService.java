@@ -8,6 +8,7 @@ import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.concurrent.ConcurrentSkipListMap;
 import java.util.concurrent.atomic.AtomicLong;
 
@@ -28,6 +29,10 @@ public class ProductService {
                 .filter(product -> name == null || this.normalize(product.name()).contains(this.normalize(name)))
                 .filter(product -> maxPrice == null || product.price().compareTo(maxPrice) <= 0)
                 .toList();
+    }
+
+    public Optional<Product> findById(Long id) {
+        return Optional.ofNullable(this.products.get(id));
     }
 
     public Product create(ProductRequest productRequest) {
